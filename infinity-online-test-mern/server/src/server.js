@@ -40,6 +40,38 @@ app.use(
 );
 app.use(express.json({ limit: '1mb' }));
 
+let initPromise = null;
+let seeded = false;
+
+async function ensureInitialized() {
+  if (!initPromise) {
+    initPromise = (async () => {
+      await connectDB();
+      if (!seeded && process.env.AUTO_SEED !== 'false') {
+        await ensureSeeded();
+        seeded = true;
+      }
+    })().catch((err) => {
+      initPromise = null;
+      throw err;
+    });
+  }
+  return initPromise;
+}
+
+app.use(async (req, res, next) => {
+  try {
+    await ensureInitialized();
+    next();
+  } catch (err) {
+    next(err);
+  }
+});
+
+app.get('/', (req, res) => {
+  res.json({ status: 'ok', message: 'Infinity Classes API is running' });
+});
+
 app.get('/api/health', (req, res) => {
   res.json({
     status: 'ok',
@@ -60,27 +92,28 @@ app.use((err, req, res, next) => {
   });
 });
 
-const PORT = process.env.PORT || 5000;
-let server;
+if (!process.env.VERCEL) {
+  const PORT = process.env.PORT || 5000;
+  let server;
 
-connectDB()
-  .then(async () => {
-    if (process.env.AUTO_SEED !== 'false') {
-      await ensureSeeded();
-    }
-    server = app.listen(PORT, () => console.log(`Server listening on port ${PORT}`));
-  })
-  .catch((err) => {
-    console.error('Failed to start server:', err);
-    process.exit(1);
-  });
+  ensureInitialized()
+    .then(() => {
+      server = app.listen(PORT, () => console.log(`Server listening on port ${PORT}`));
+    })
+    .catch((err) => {
+      console.error('Failed to start server:', err);
+      process.exit(1);
+    });
 
-async function shutdown(signal) {
-  console.log(`${signal} received - shutting down gracefully`);
-  if (server) server.close();
-  await mongoose.disconnect();
-  process.exit(0);
+  async function shutdown(signal) {
+    console.log(`${signal} received - shutting down gracefully`);
+    if (server) server.close();
+    await mongoose.disconnect();
+    process.exit(0);
+  }
+
+  process.on('SIGTERM', () => shutdown('SIGTERM'));
+  process.on('SIGINT', () => shutdown('SIGINT'));
 }
 
-process.on('SIGTERM', () => shutdown('SIGTERM'));
-process.on('SIGINT', () => shutdown('SIGINT'));
+module.exports = app;
