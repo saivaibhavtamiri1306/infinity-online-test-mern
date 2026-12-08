@@ -33,8 +33,8 @@
 
 | Service | Live URL |
 | :--- | :--- |
-| **Frontend Web App (Vercel / Netlify)** | `https://<your-frontend-url>.vercel.app` |
-| **Backend REST API Health (Render)** | `https://<your-backend-url>.onrender.com/api/health` |
+| **Frontend Web App (Vercel / Netlify)** | `https://infinity-online-test-mern.vercel.app/` |
+| **Backend REST API Health (Render)** | `https://infinity-test-api.vercel.app/` |
 
 ### Demo Login Credentials (One-Click Auto-Fill Available on Login Page)
 
