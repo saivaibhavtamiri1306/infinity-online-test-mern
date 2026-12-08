@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 110" width="1200" height="110" role="img" aria-label="Footer Banner">
+  <defs>
+    <linearGradient id="footGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#050814"/>
+      <stop offset="50%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#050814"/>
+    </linearGradient>
+    <linearGradient id="waveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0.35"/>
+      <stop offset="50%" stop-color="#818cf8" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#e879f9" stop-opacity="0.35"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="110" rx="16" fill="url(#footGrad)" stroke="rgba(148,163,184,0.16)"/>
+  <path d="M0 78 Q 300 35 600 78 T 1200 78 L 1200 110 L 0 110 Z" fill="url(#waveGrad)">
+    <animate attributeName="d"
+      values="M0 78 Q 300 35 600 78 T 1200 78 L 1200 110 L 0 110 Z;
+              M0 68 Q 300 100 600 68 T 1200 68 L 1200 110 L 0 110 Z;
+              M0 78 Q 300 35 600 78 T 1200 78 L 1200 110 L 0 110 Z"
+      dur="7s" repeatCount="indefinite"/>
+  </path>
+  <text x="600" y="48" text-anchor="middle" fill="#e2e8f0" font-family="Verdana, Arial, sans-serif" font-size="14" font-weight="700">
+    Crafted with Precision for Infinity Classes · Full-Stack MERN Assessment Studio
+  </text>
+  <text x="600" y="72" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="12">
+    Built by T. Sai Vaibhav (@saivaibhavtamiri1306)
+  </text>
+</svg>

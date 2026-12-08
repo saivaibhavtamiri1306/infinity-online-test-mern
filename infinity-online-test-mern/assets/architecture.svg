@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" role="img" aria-label="System Architecture Diagram">
+  <defs>
+    <linearGradient id="archBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050814"/>
+      <stop offset="100%" stop-color="#0d152d"/>
+    </linearGradient>
+    <linearGradient id="cyanLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+    <linearGradient id="violetLine" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#818cf8"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="280" rx="18" fill="url(#archBg)" stroke="rgba(148,163,184,0.18)"/>
+
+  <text x="40" y="42" fill="#67e8f9" font-family="monospace" font-size="12" font-weight="700" letter-spacing="2">
+    SERVER-AUTHORITATIVE EXAM ARCHITECTURE
+  </text>
+
+  <g transform="translate(40, 74)">
+    <rect width="300" height="164" rx="16" fill="rgba(15,23,42,0.88)" stroke="rgba(34,211,238,0.45)" stroke-width="1.5"/>
+    <text x="22" y="34" fill="#67e8f9" font-family="Verdana, Arial, sans-serif" font-size="15.5" font-weight="700">React + Vite Client</text>
+    <text x="22" y="54" fill="#94a3b8" font-family="monospace" font-size="11">Deployed on Vercel / Netlify</text>
+    <text x="22" y="84" fill="#e2e8f0" font-family="Verdana, Arial, sans-serif" font-size="12">• Orbital Intro &amp; 3D Landing Studio</text>
+    <text x="22" y="106" fill="#e2e8f0" font-family="Verdana, Arial, sans-serif" font-size="12">• Keyboard-First MCQ Arena (A-D, F)</text>
+    <text x="22" y="128" fill="#e2e8f0" font-family="Verdana, Arial, sans-serif" font-size="12">• Live Zero-Leak Telemetry Drawer</text>
+    <text x="22" y="150" fill="#e2e8f0" font-family="Verdana, Arial, sans-serif" font-size="12">• Radial Forensics &amp; Score Sparkline</text>
+  </g>
+
+  <line x1="340" y1="156" x2="450" y2="156" stroke="url(#cyanLine)" stroke-width="2.5" stroke-dasharray="6 6"/>
+  <circle cx="395" cy="156" r="5" fill="#22d3ee">
+    <animate attributeName="cx" values="345;445;345" dur="2.6s" repeatCount="indefinite"/>
+  </circle>
+  <text x="395" y="140" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="10">JWT + REST</text>
+  <text x="395" y="176" text-anchor="middle" fill="#67e8f9" font-family="monospace" font-size="10">No Answers</text>
+
+  <g transform="translate(450, 74)">
+    <rect width="310" height="164" rx="16" fill="rgba(15,23,42,0.88)" stroke="rgba(129,140,248,0.5)" stroke-width="1.5"/>
+    <text x="22" y="34" fill="#a5b4fc" font-family="Verdana, Arial, sans-serif" font-size="15.5" font-weight="700">Node.js + Express API</text>
+    <text x="22" y="54" fill="#94a3b8" font-family="monospace" font-size="11">Deployed on Render</text>
+    <text x="22" y="84" fill="#e2e8f0" font-family="Verdana, Arial, sans-serif" font-size="12">• Strips correctOption Before Send</text>
+    <text x="22" y="106" fill="#e2e8f0" font-family="Verdana, Arial, sans-serif" font-size="12">• Server-Clock remainingMs Sync</text>
+    <text x="22" y="128" fill="#e2e8f0" font-family="Verdana, Arial, sans-serif" font-size="12">• Atomic Submit Lock (409 Conflict)</text>
+    <text x="22" y="150" fill="#e2e8f0" font-family="Verdana, Arial, sans-serif" font-size="12">• Rate Limit + Security Headers</text>
+  </g>
+
+  <line x1="760" y1="156" x2="860" y2="156" stroke="url(#violetLine)" stroke-width="2.5" stroke-dasharray="6 6"/>
+  <circle cx="810" cy="156" r="5" fill="#34d399">
+    <animate attributeName="cx" values="765;855;765" dur="2.6s" begin="0.6s" repeatCount="indefinite"/>
+  </circle>
+  <text x="810" y="140" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="10">Mongoose</text>
+  <text x="810" y="176" text-anchor="middle" fill="#6ee7b7" font-family="monospace" font-size="10">TLS Atlas</text>
+
+  <g transform="translate(860, 74)">
+    <rect width="300" height="164" rx="16" fill="rgba(15,23,42,0.88)" stroke="rgba(52,211,153,0.45)" stroke-width="1.5"/>
+    <text x="22" y="34" fill="#6ee7b7" font-family="Verdana, Arial, sans-serif" font-size="15.5" font-weight="700">MongoDB Atlas</text>
+    <text x="22" y="54" fill="#94a3b8" font-family="monospace" font-size="11">Cloud Document Store</text>
+    <text x="22" y="84" fill="#e2e8f0" font-family="Verdana, Arial, sans-serif" font-size="12">• Users (bcrypt salted hashes)</text>
+    <text x="22" y="106" fill="#e2e8f0" font-family="Verdana, Arial, sans-serif" font-size="12">• Questions (Admin CRUD bank)</text>
+    <text x="22" y="128" fill="#e2e8f0" font-family="Verdana, Arial, sans-serif" font-size="12">• Attempts (expiresAt + snapshots)</text>
+    <text x="22" y="150" fill="#e2e8f0" font-family="Verdana, Arial, sans-serif" font-size="12">• Auto-Seeds Demo Logins + 15 MCQs</text>
+  </g>
+</svg>
