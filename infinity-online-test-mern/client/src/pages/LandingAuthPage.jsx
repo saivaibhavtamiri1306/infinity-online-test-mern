@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
@@ -41,11 +41,12 @@ export default function LandingAuthPage() {
   const previewRef = useRef(null);
 
   useEffect(() => {
+    if (showIntro) return undefined;
     const id = setInterval(() => {
       setDemoTick((prev) => (prev <= 420 ? 599 : prev - 1));
     }, 1000);
     return () => clearInterval(id);
-  }, []);
+  }, [showIntro]);
 
   // Warm up backend & display live health status
   useEffect(() => {
@@ -62,10 +63,10 @@ export default function LandingAuthPage() {
     };
   }, []);
 
-  function finishIntro() {
+  const finishIntro = useCallback(() => {
     sessionStorage.setItem('infinity_intro_seen', '1');
     setShowIntro(false);
-  }
+  }, []);
 
   function handlePointerMove(e) {
     const x = (e.clientX / window.innerWidth) * 100;
